@@ -1,0 +1,172 @@
+{
+  "entities": {
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Public academic summary published automatically when a GGSIPU student logs in and fetches their result. Contains zero private PII (no password, email, or phone).",
+      "type": "object",
+      "properties": {
+        "enrollmentNo": {
+          "type": "string",
+          "minLength": 11,
+          "maxLength": 11,
+          "pattern": "^[0-9]{11}$",
+          "description": "11-digit GGSIPU enrollment number (also document ID)."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Student name as shown on GGSIPU marksheet."
+        },
+        "instituteCode": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16,
+          "description": "GGSIPU institute code."
+        },
+        "instituteShort": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 32,
+          "description": "Short institute label (e.g., MAIT, USICT, IITM)."
+        },
+        "programCode": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16,
+          "description": "GGSIPU programme code."
+        },
+        "programName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Programme name (e.g., B.Tech CSE, BCA)."
+        },
+        "batch": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 16,
+          "description": "Admission cohort span (e.g., 2022–2026)."
+        },
+        "cgpa": {
+          "type": "number",
+          "description": "Cumulative Grade Point Average (0.00 to 10.00)."
+        },
+        "latestSgpa": {
+          "type": "number",
+          "description": "Most recent semester SGPA (0.00 to 10.00)."
+        },
+        "percentage": {
+          "type": "number",
+          "description": "Equivalent percentage (0 to 100)."
+        },
+        "totalCredits": {
+          "type": "number",
+          "description": "Total earned credits across declared semesters."
+        },
+        "semesterCount": {
+          "type": "number",
+          "description": "Number of declared semesters included."
+        },
+        "avatarId": {
+          "type": "number",
+          "description": "Deterministic illustrated avatar index (0 to 11)."
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Firebase Auth UID of the verified user who published this entry."
+        },
+        "isPublic": {
+          "type": "boolean",
+          "description": "Whether this academic entry is visible on the public leaderboard."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of initial leaderboard publication."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest result refresh."
+        }
+      },
+      "required": [
+        "enrollmentNo",
+        "displayName",
+        "instituteCode",
+        "instituteShort",
+        "programCode",
+        "programName",
+        "batch",
+        "cgpa",
+        "latestSgpa",
+        "percentage",
+        "totalCredits",
+        "semesterCount",
+        "avatarId",
+        "ownerUid",
+        "isPublic",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserPreference": {
+      "title": "UserPreference",
+      "description": "Private per-user saved enrollment bookmarks and linked enrollment ID.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Owner Firebase Auth UID."
+        },
+        "linkedEnrollmentNo": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 11,
+          "description": "Optional linked 11-digit GGSIPU enrollment number."
+        },
+        "bookmarks": {
+          "type": "array",
+          "description": "Up to 20 bookmarked 11-digit enrollment numbers."
+        },
+        "acceptedTerms": {
+          "type": "boolean",
+          "description": "Whether the user accepted Terms & Privacy Policy."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "uid",
+        "linkedEnrollmentNo",
+        "bookmarks",
+        "acceptedTerms",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/leaderboard_entries/{enrollmentNo}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Shared public GGSIPU student leaderboard synced automatically after login."
+    },
+    "/user_preferences/{uid}": {
+      "schema": { "$ref": "#/entities/UserPreference" },
+      "description": "Private user bookmarks, linked enrollment, and legal consent state."
+    }
+  }
+}
